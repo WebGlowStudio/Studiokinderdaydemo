@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kinder Day Pančevo | Edukativni studio za decu</title>
+<meta name="description" content="Kinder Day Pančevo – edukativni studio za decu. Celodnevni i poludnevni boravak, kreativne radionice, program prilagođen uzrastu. Ružina 13a, Pančevo. Upis je u toku!">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/baloo-2@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/baloo-2@5/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nunito@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nunito@5/700.css">
+<style>
+:root{
+  --sky:#eaf6ff; --cream:#fffaf0; --mint:#8fd3c1; --mint2:#5fbfa6; --lav:#b9a7f0; --lav2:#8f78e0;
+  --sun:#ffd447; --coral:#ff7b6b; --pink:#ff9ec4; --blue:#6ec3f4; --ink:#3a3355; --muted:#6f6888;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,.logo{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.1}
+.wrap{max-width:1150px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:"Baloo 2";font-weight:800;font-size:18px;padding:12px 26px;border-radius:40px;border:0;cursor:pointer;transition:.2s;color:#fff;background:var(--coral);box-shadow:0 5px 0 #e05a4b}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #e05a4b}
+.btn.lav{background:var(--lav2);box-shadow:0 5px 0 #6d56c4}
+.btn.mint{background:var(--mint2);box-shadow:0 5px 0 #3f9c84}
+.btn svg{width:20px;height:20px}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:50;background:rgba(255,250,240,.92);backdrop-filter:blur(10px);border-bottom:3px dashed #f1e4c8}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font-size:26px;font-weight:800}
+.logo .k{color:var(--coral)}.logo .d{color:var(--lav2)}
+.logo svg{width:44px;height:44px}
+.links{display:flex;gap:24px;font-weight:700;color:var(--muted)}
+.links a:hover{color:var(--coral)}
+@media(max-width:860px){.links{display:none}nav .btn{font-size:16px;padding:9px 18px}}
+
+/* HERO */
+.hero{position:relative;background:linear-gradient(180deg,#dff1ff 0%,#f3f9ff 60%,var(--cream) 100%);padding:50px 0 0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;position:relative;z-index:2}
+.badge{display:inline-flex;align-items:center;gap:8px;background:#fff;border:3px solid var(--sun);color:var(--ink);font-weight:800;padding:6px 16px;border-radius:30px;margin-bottom:18px;box-shadow:0 4px 0 #f2c227;font-family:"Baloo 2";font-size:17px;animation:wig 3s ease-in-out infinite}
+@keyframes wig{0%,90%,100%{transform:rotate(0)}93%{transform:rotate(-4deg)}96%{transform:rotate(4deg)}}
+.hero h1{font-size:clamp(40px,6vw,70px);font-weight:800}
+.hero h1 .c1{color:var(--coral)}.hero h1 .c2{color:var(--mint2)}.hero h1 .c3{color:var(--lav2)}
+.hero p{font-size:19px;color:var(--muted);margin:18px 0 28px;max-width:480px}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+.scene{width:100%;max-width:560px;justify-self:center;overflow:visible}
+.cloud{animation:drift 14s ease-in-out infinite alternate}
+.cloud.b{animation-duration:18s}
+@keyframes drift{to{transform:translateX(30px)}}
+.sunface{transform-origin:center;transform-box:fill-box;animation:spin 30s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bee{animation:fly 6s ease-in-out infinite}
+@keyframes fly{0%{transform:translate(0,0)}25%{transform:translate(40px,-20px)}50%{transform:translate(80px,0)}75%{transform:translate(40px,15px)}100%{transform:translate(0,0)}}
+.hills{display:block;width:100%;height:auto;margin-top:-10px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;text-align:center}.hero p{margin-left:auto;margin-right:auto}.hero .cta{justify-content:center}.scene{max-width:400px;order:-1}}
+
+/* balloons */
+.balloons{position:absolute;inset:0;pointer-events:none;z-index:3}
+.balloon{position:absolute;bottom:-140px;width:56px;pointer-events:auto;cursor:pointer;animation:up linear forwards}
+.balloon svg{width:100%;height:auto;display:block;animation:sway 3s ease-in-out infinite alternate}
+@keyframes up{to{transform:translateY(-120vh)}}
+@keyframes sway{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+.confetti{position:absolute;width:10px;height:10px;border-radius:2px;pointer-events:none;z-index:4;animation:conf .9s ease-out forwards}
+@keyframes conf{to{transform:translate(var(--x),var(--y)) rotate(540deg);opacity:0}}
+.pop-hint{font-size:14px;color:var(--muted);margin-top:16px}
+
+/* STRIP */
+.strip{background:var(--lav2);color:#fff;overflow:hidden;white-space:nowrap;padding:12px 0;transform:rotate(-1deg);margin:10px -10px}
+.strip div{display:inline-block;animation:marq 30s linear infinite;font-family:"Baloo 2";font-size:22px;font-weight:800}
+.strip span{margin:0 18px}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+section{padding:90px 0}
+.head{text-align:center;margin-bottom:50px}
+.head .tag{display:inline-block;font-family:"Baloo 2";font-weight:800;color:var(--coral);background:#ffe9e5;padding:4px 16px;border-radius:20px;margin-bottom:10px}
+.head h2{font-size:clamp(34px,5vw,52px);font-weight:800}
+.head p{color:var(--muted);font-size:18px;margin-top:8px}
+.squiggle{display:block;margin:10px auto 0;width:120px}
+
+/* PROGRAMI */
+.progs{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.prog{background:#fff;border-radius:28px;padding:30px 22px;text-align:center;border:3px solid;transition:.25s;position:relative}
+.prog:hover{transform:translateY(-8px) rotate(-1deg)}
+.prog .ic{width:90px;height:90px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center}
+.prog .ic svg{width:52px;height:52px}
+.prog h3{font-size:24px;margin-bottom:6px}
+.prog p{color:var(--muted);font-size:15px}
+.p1{border-color:var(--mint);box-shadow:0 8px 0 var(--mint)}.p1 .ic{background:#e3f6f0}
+.p2{border-color:var(--sun);box-shadow:0 8px 0 #f2c227}.p2 .ic{background:#fff6d6}
+.p3{border-color:var(--lav);box-shadow:0 8px 0 var(--lav)}.p3 .ic{background:#efeaff}
+.p4{border-color:var(--pink);box-shadow:0 8px 0 var(--pink)}.p4 .ic{background:#ffe8f1}
+@media(max-width:960px){.progs{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.progs{grid-template-columns:1fr}}
+
+/* DAN */
+#dan{background:linear-gradient(180deg,var(--cream),#f0fbf7)}
+.day{position:relative;max-width:820px;margin:0 auto}
+.day::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:6px;margin-left:-3px;background:repeating-linear-gradient(180deg,var(--mint) 0 18px,transparent 18px 30px);border-radius:3px}
+.step{display:grid;grid-template-columns:1fr 70px 1fr;align-items:center;margin-bottom:26px}
+.step .dot{width:62px;height:62px;border-radius:50%;background:#fff;border:4px solid var(--mint);display:grid;place-items:center;font-size:28px;margin:0 auto;z-index:1;box-shadow:0 4px 0 var(--mint)}
+.step .card{background:#fff;border-radius:22px;padding:18px 22px;box-shadow:0 6px 20px rgba(58,51,85,.07)}
+.step .card b{font-family:"Baloo 2";font-size:20px;display:block}
+.step .card span{color:var(--muted);font-size:15px}
+.step:nth-child(odd) .card{grid-column:1;text-align:right}
+.step:nth-child(odd) .dot{grid-column:2;grid-row:1}
+.step:nth-child(even) .card{grid-column:3}
+.step:nth-child(even) .dot{grid-column:2;grid-row:1}
+.note{text-align:center;color:var(--muted);font-size:14px;margin-top:10px}
+@media(max-width:700px){.day::before{left:31px}.step{grid-template-columns:62px 1fr;gap:14px}.step .card,.step:nth-child(odd) .card,.step:nth-child(even) .card{grid-column:2;text-align:left}.step .dot,.step:nth-child(odd) .dot,.step:nth-child(even) .dot{grid-column:1}}
+
+/* ZASTO */
+.why{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.why ul{list-style:none;display:grid;gap:16px}
+.why li{display:flex;gap:16px;align-items:flex-start;background:#fff;border-radius:20px;padding:18px 20px;box-shadow:0 6px 20px rgba(58,51,85,.06)}
+.why li .e{font-size:30px;line-height:1}
+.why li b{font-family:"Baloo 2";font-size:20px;display:block}
+.why li span{color:var(--muted);font-size:15px}
+.board{background:#fff;border-radius:30px;padding:24px;border:4px solid var(--sun);box-shadow:0 10px 0 #f2c227;transform:rotate(1.5deg)}
+.board svg{width:100%;height:auto;display:block}
+@media(max-width:860px){.why{grid-template-columns:1fr}}
+
+/* RADIONICE */
+#radionice{background:#f6f2ff}
+.ws{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.w{border-radius:26px;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#fff;font-family:"Baloo 2";font-weight:800;font-size:22px;text-align:center;padding:16px;transition:.25s;position:relative;overflow:hidden}
+.w:hover{transform:scale(1.04) rotate(-2deg)}
+.w .em{font-size:56px;line-height:1;filter:drop-shadow(0 4px 0 rgba(0,0,0,.1))}
+.w small{font-family:Nunito;font-weight:700;font-size:14px;opacity:.9}
+.w::after{content:"";position:absolute;width:140%;height:60%;background:rgba(255,255,255,.12);border-radius:50%;top:-30%;left:-20%}
+.w1{background:linear-gradient(145deg,#ff9a8b,#ff7b6b)}.w2{background:linear-gradient(145deg,#7fd6c2,#4fb89c)}
+.w3{background:linear-gradient(145deg,#b9a7f0,#8f78e0)}.w4{background:linear-gradient(145deg,#ffd76a,#f7b928);color:#5a4500}
+.w5{background:linear-gradient(145deg,#8ed0f7,#55aee8)}.w6{background:linear-gradient(145deg,#ffb3d0,#ff85b3)}
+.w7{background:linear-gradient(145deg,#a5e08c,#6cc24a)}.w8{background:linear-gradient(145deg,#ffb47a,#ff8c42)}
+.igcta{text-align:center;margin-top:34px}
+@media(max-width:860px){.ws{grid-template-columns:1fr 1fr}}
+
+
+/* IGRA */
+#igra{background:linear-gradient(180deg,#fffaf0,#eaf6ff)}
+.game{max-width:620px;margin:0 auto;text-align:center}
+.bar{display:flex;justify-content:center;gap:12px;margin-bottom:22px;flex-wrap:wrap}
+.pill{background:#fff;border-radius:30px;padding:8px 20px;font-family:"Baloo 2";font-weight:800;font-size:18px;box-shadow:0 4px 0 #e6dcf7}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.mc{aspect-ratio:1;perspective:600px;cursor:pointer;border:0;background:none;padding:0}
+.mc .in{position:relative;width:100%;height:100%;transition:transform .45s cubic-bezier(.3,1.4,.5,1);transform-style:preserve-3d}
+.mc.open .in,.mc.done .in{transform:rotateY(180deg)}
+.mc .f,.mc .b{position:absolute;inset:0;border-radius:20px;display:grid;place-items:center;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.mc .f{background:linear-gradient(145deg,var(--lav),var(--lav2));box-shadow:0 5px 0 #6d56c4}
+.mc .f svg{width:55%;height:55%}
+.mc .b{background:#fff;transform:rotateY(180deg);font-size:clamp(34px,9vw,56px);box-shadow:0 5px 0 #e6dcf7;border:3px solid #efeaff}
+.mc.done .b{border-color:var(--mint);box-shadow:0 5px 0 var(--mint);animation:hop .5s}
+@keyframes hop{50%{transform:rotateY(180deg) scale(1.12)}}
+.win{display:none;margin-top:24px;background:#fff;border-radius:26px;padding:24px;border:4px solid var(--sun);box-shadow:0 8px 0 #f2c227}
+.win.show{display:block;animation:hop2 .6s}
+@keyframes hop2{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.05)}100%{transform:scale(1)}}
+.win h3{font-size:34px;color:var(--coral)}
+.fly{position:fixed;width:12px;height:12px;border-radius:3px;z-index:90;pointer-events:none;animation:fall 2.2s ease-in forwards}
+@keyframes fall{to{transform:translate(var(--x),110vh) rotate(720deg)}}
+
+/* UPIS */
+.upis{display:grid;grid-template-columns:1fr 1.15fr;gap:30px;align-items:start}
+.info{background:linear-gradient(160deg,var(--mint),var(--mint2));color:#fff;border-radius:30px;padding:34px;position:relative;overflow:hidden}
+.info h3{font-size:34px;margin-bottom:8px}
+.info p{opacity:.95;margin-bottom:22px}
+.info a.row{display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.18);border-radius:18px;padding:14px 16px;margin-bottom:12px;transition:.2s}
+.info a.row:hover{background:rgba(255,255,255,.3)}
+.info .row svg{width:26px;height:26px;flex-shrink:0}
+.info .row small{display:block;opacity:.85;font-size:13px}
+.info .row b{font-size:17px}
+.info .deco{position:absolute;right:-30px;bottom:-30px;width:160px;opacity:.25}
+form{background:#fff;border-radius:30px;padding:32px;box-shadow:0 10px 40px rgba(58,51,85,.08);display:grid;grid-template-columns:1fr 1fr;gap:14px;border:3px solid #f1e4c8}
+form h3{font-size:30px;grid-column:1/-1}
+form .full{grid-column:1/-1}
+label{font-weight:700;font-size:14px;color:var(--muted);display:block;margin-bottom:6px}
+input,select,textarea{width:100%;border:2.5px solid #ece4f7;border-radius:14px;padding:12px 14px;font-family:inherit;font-size:16px;color:var(--ink);background:#fcfbff}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--lav2)}
+textarea{min-height:80px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{display:none}
+.chips label{margin:0;cursor:pointer;background:#f3effd;border:2.5px solid transparent;color:var(--ink);padding:8px 14px;border-radius:30px;font-size:15px}
+.chips input:checked+label{background:var(--lav2);color:#fff}
+.send{display:flex;gap:10px;flex-wrap:wrap}
+.send .btn{flex:1;font-size:16px;padding:12px 14px}
+.wa{background:#25c264!important;box-shadow:0 5px 0 #1b9a4e!important}
+.vb{background:#7360f2!important;box-shadow:0 5px 0 #5545c9!important}
+.hint{font-size:13px;color:var(--muted)}
+@media(max-width:860px){.upis{grid-template-columns:1fr}form{grid-template-columns:1fr}}
+
+/* MAP & FAQ */
+#kontakt{background:#fff6e3}
+.mapfaq{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.map{border-radius:30px;overflow:hidden;border:4px solid #fff;box-shadow:0 10px 30px rgba(58,51,85,.1);min-height:380px;background:#e7f2ea}
+.map iframe{width:100%;height:100%;min-height:380px;border:0;display:block}
+details{background:#fff;border-radius:20px;padding:18px 22px;margin-bottom:12px;box-shadow:0 4px 14px rgba(58,51,85,.05)}
+summary{cursor:pointer;font-family:"Baloo 2";font-weight:800;font-size:19px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::after{content:"+";color:var(--coral);font-size:26px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin-top:10px}
+@media(max-width:860px){.mapfaq{grid-template-columns:1fr}}
+
+footer{background:var(--ink);color:#d9d4ee;text-align:center;padding:50px 20px 110px;position:relative}
+footer .logo{justify-content:center;color:#fff;margin-bottom:10px}
+footer p{font-size:15px}
+footer small{display:block;margin-top:14px;opacity:.6}
+
+/* floating */
+.fabs{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;flex-direction:column;gap:14px}
+.fab{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:var(--coral);box-shadow:0 6px 0 #e05a4b,0 10px 24px rgba(255,123,107,.4);transition:.2s}
+.fab:hover{transform:translateY(-3px)}
+.fab.ig{background:linear-gradient(45deg,#f9a825,#e1306c 50%,#833ab4);box-shadow:0 6px 0 #9b2c78,0 10px 24px rgba(225,48,108,.35)}
+.fab svg{width:27px;height:27px;color:#fff}
+.reveal{opacity:0;transform:translateY(30px);transition:.7s cubic-bezier(.2,.8,.2,1.2)}
+.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="logo" viewBox="0 0 60 60">
+    <circle cx="30" cy="30" r="29" fill="#fff" stroke="#8fd3c1" stroke-width="3"/>
+    <path d="M10 38a20 20 0 0 1 40 0" fill="none" stroke="#ff7b6b" stroke-width="5"/>
+    <path d="M15 38a15 15 0 0 1 30 0" fill="none" stroke="#ffd447" stroke-width="5"/>
+    <path d="M20 38a10 10 0 0 1 20 0" fill="none" stroke="#8fd3c1" stroke-width="5"/>
+    <path d="M25 38a5 5 0 0 1 10 0" fill="none" stroke="#b9a7f0" stroke-width="5"/>
+    <ellipse cx="14" cy="40" rx="7" ry="4.5" fill="#eaf6ff"/><ellipse cx="46" cy="40" rx="7" ry="4.5" fill="#eaf6ff"/>
+  </symbol>
+  <symbol id="balloon" viewBox="0 0 60 110">
+    <path d="M30 70 q-4 12 2 22 q5 10 -2 18" stroke="#9a92b5" stroke-width="1.5" fill="none"/>
+    <ellipse cx="30" cy="34" rx="26" ry="32" fill="currentColor"/>
+    <path d="M25 66 l5 6 l5 -6z" fill="currentColor"/>
+    <ellipse cx="20" cy="22" rx="6" ry="10" fill="#fff" opacity=".35" transform="rotate(-20 20 22)"/>
+  </symbol>
+</svg>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo"><svg><use href="#logo"/></svg><span><span class="k">Kinder</span> <span class="d">Day</span></span></a>
+    <div class="links">
+      <a href="#programi">Programi</a>
+      <a href="#dan">Naš dan</a>
+      <a href="#radionice">Radionice</a>
+      <a href="#igra">Igra</a>
+      <a href="#upis">Upis</a>
+      <a href="#kontakt">Kontakt</a>
+    </div>
+    <a href="tel:+381638911255" class="btn"><svg><use href="#i-phone"/></svg>Pozovi</a>
+  </div>
+</nav>
+
+<header class="hero" id="hero">
+  <div class="balloons" id="balloons"></div>
+  <div class="wrap">
+    <div>
+      <span class="badge">🐝 Upis je u toku!</span>
+      <h1><span class="c1">Učimo,</span> <span class="c2">istražujemo</span> i <span class="c3">rastemo</span> zajedno</h1>
+      <p>Kinder Day je edukativni studio za decu u Pančevu, sa celodnevnim i poludnevnim boravkom. Kroz igru, maštu i kreativne radionice deca uče, druže se i odrastaju srećna.</p>
+      <div class="cta">
+        <a href="#upis" class="btn">Prijavi dete</a>
+        <a href="#programi" class="btn lav">Naši programi</a>
+      </div>
+      <p class="pop-hint">🎈 Psst… probaj da pukneš balon!</p>
+    </div>
+
+    <svg class="scene" viewBox="0 0 520 420">
+      <!-- sun -->
+      <g transform="translate(420 70)">
+        <g class="sunface"><g stroke="#ffc21a" stroke-width="7" stroke-linecap="round">
+          <line x1="0" y1="-62" x2="0" y2="-48"/><line x1="0" y1="62" x2="0" y2="48"/><line x1="-62" y1="0" x2="-48" y2="0"/><line x1="62" y1="0" x2="48" y2="0"/>
+          <line x1="-44" y1="-44" x2="-34" y2="-34"/><line x1="44" y1="44" x2="34" y2="34"/><line x1="-44" y1="44" x2="-34" y2="34"/><line x1="44" y1="-44" x2="34" y2="-34"/></g></g>
+        <circle r="38" fill="#ffd447"/>
+        <circle cx="-12" cy="-6" r="4" fill="#3a3355"/><circle cx="12" cy="-6" r="4" fill="#3a3355"/>
+        <path d="M-12 10 q12 12 24 0" stroke="#3a3355" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <circle cx="-22" cy="6" r="6" fill="#ff9ec4" opacity=".7"/><circle cx="22" cy="6" r="6" fill="#ff9ec4" opacity=".7"/>
+      </g>
+      <!-- rainbow -->
+      <g fill="none" stroke-linecap="round" stroke-width="20">
+        <path d="M40 330 a190 190 0 0 1 380 0" stroke="#ff7b6b"/>
+        <path d="M62 330 a168 168 0 0 1 336 0" stroke="#ffb347"/>
+        <path d="M84 330 a146 146 0 0 1 292 0" stroke="#ffd447"/>
+        <path d="M106 330 a124 124 0 0 1 248 0" stroke="#8fd3c1"/>
+        <path d="M128 330 a102 102 0 0 1 204 0" stroke="#6ec3f4"/>
+        <path d="M150 330 a80 80 0 0 1 160 0" stroke="#b9a7f0"/>
+      </g>
+      <!-- clouds -->
+      <g class="cloud" fill="#fff"><ellipse cx="60" cy="320" rx="52" ry="30"/><ellipse cx="100" cy="300" rx="40" ry="34"/><ellipse cx="30" cy="305" rx="30" ry="24"/></g>
+      <g class="cloud b" fill="#fff"><ellipse cx="420" cy="322" rx="52" ry="30"/><ellipse cx="380" cy="302" rx="40" ry="34"/><ellipse cx="455" cy="306" rx="30" ry="24"/></g>
+      <g class="cloud" fill="#fff" opacity=".9"><ellipse cx="120" cy="90" rx="40" ry="20"/><ellipse cx="150" cy="78" rx="30" ry="24"/></g>
+      <!-- house -->
+      <g transform="translate(190 250)">
+        <rect x="0" y="50" width="140" height="110" rx="10" fill="#fff" stroke="#3a3355" stroke-width="4"/>
+        <path d="M-14 58 L70 -10 L154 58 Z" fill="#ff7b6b" stroke="#3a3355" stroke-width="4" stroke-linejoin="round"/>
+        <circle cx="70" cy="30" r="12" fill="#fff" stroke="#3a3355" stroke-width="3.5"/>
+        <rect x="18" y="80" width="36" height="34" rx="6" fill="#6ec3f4" stroke="#3a3355" stroke-width="3.5"/>
+        <line x1="36" y1="80" x2="36" y2="114" stroke="#3a3355" stroke-width="3"/>
+        <rect x="84" y="92" width="38" height="68" rx="8" fill="#ffd447" stroke="#3a3355" stroke-width="3.5"/>
+        <circle cx="114" cy="128" r="3.5" fill="#3a3355"/>
+        <g font-family="Baloo 2,sans-serif" font-weight="800" font-size="15" text-anchor="middle"><text x="70" y="146" fill="#8f78e0" opacity="0">.</text></g>
+      </g>
+      <!-- flowers -->
+      <g>
+        <line x1="150" y1="410" x2="150" y2="380" stroke="#5fbfa6" stroke-width="4"/><circle cx="150" cy="374" r="10" fill="#ff9ec4"/><circle cx="150" cy="374" r="4" fill="#ffd447"/>
+        <line x1="370" y1="410" x2="370" y2="376" stroke="#5fbfa6" stroke-width="4"/><circle cx="370" cy="370" r="11" fill="#b9a7f0"/><circle cx="370" cy="370" r="4.5" fill="#ffd447"/>
+        <line x1="400" y1="410" x2="400" y2="386" stroke="#5fbfa6" stroke-width="4"/><circle cx="400" cy="380" r="9" fill="#ff7b6b"/><circle cx="400" cy="380" r="3.5" fill="#ffd447"/>
+      </g>
+      <!-- bee -->
+      <g class="bee"><g transform="translate(90 170)">
+        <ellipse cx="-6" cy="-14" rx="10" ry="7" fill="#fff" opacity=".85"/><ellipse cx="8" cy="-15" rx="10" ry="7" fill="#fff" opacity=".85"/>
+        <ellipse cx="0" cy="0" rx="20" ry="14" fill="#ffd447" stroke="#3a3355" stroke-width="3"/>
+        <path d="M-6 -13 v26 M6 -13 v26" stroke="#3a3355" stroke-width="4"/>
+        <circle cx="14" cy="-3" r="2.5" fill="#3a3355"/>
+      </g></g>
+    </svg>
+  </div>
+  <svg class="hills" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 70 Q180 10 360 60 T720 60 T1080 50 T1440 60 V120 H0Z" fill="#a8e0cf"/><path d="M0 90 Q240 50 480 85 T960 80 T1440 85 V120 H0Z" fill="#fffaf0"/></svg>
+</header>
+
+<div class="strip"><div>
+  <span>🎨 Kreativne radionice</span><span>☀️ Celodnevni boravak</span><span>🌈 Poludnevni boravak</span><span>📚 Edukacija kroz igru</span><span>🎈 Druženje i odrastanje</span><span>🎄 Novogodišnje radionice</span>
+  <span>🎨 Kreativne radionice</span><span>☀️ Celodnevni boravak</span><span>🌈 Poludnevni boravak</span><span>📚 Edukacija kroz igru</span><span>🎈 Druženje i odrastanje</span><span>🎄 Novogodišnje radionice</span>
+</div></div>
+
+<section id="programi">
+  <div class="wrap">
+    <div class="head reveal"><span class="tag">Naši programi</span><h2>Program za svako dete</h2><p>Sve aktivnosti prilagođavamo uzrastu i interesovanjima deteta.</p>
+      <svg class="squiggle" viewBox="0 0 120 14"><path d="M2 7 q10 -10 20 0 t20 0 t20 0 t20 0 t20 0 t18 0" stroke="#ff7b6b" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div>
+    <div class="progs">
+      <div class="prog p1 reveal"><div class="ic"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="13" fill="#ffd447"/><g stroke="#ffc21a" stroke-width="4" stroke-linecap="round"><path d="M26 4v6M26 42v6M4 26h6M42 26h6M10 10l4 4M38 38l4 4M10 42l4-4M38 14l4-4"/></g></svg></div><h3>Celodnevni boravak</h3><p>Ceo dan pun igre, učenja i druženja, a roditelji mirno rade.</p></div>
+      <div class="prog p2 reveal"><div class="ic"><svg viewBox="0 0 52 52"><path d="M8 34a18 18 0 0 1 36 0" fill="#ffd447"/><path d="M4 36h44" stroke="#f2a71b" stroke-width="4" stroke-linecap="round"/><g stroke="#ffc21a" stroke-width="4" stroke-linecap="round"><path d="M26 8v6M10 16l4 4M42 16l-4 4"/></g></svg></div><h3>Poludnevni boravak</h3><p>Pola dana aktivnosti, idealno za mlađu decu i lakši početak.</p></div>
+      <div class="prog p3 reveal"><div class="ic"><svg viewBox="0 0 52 52"><ellipse cx="26" cy="28" rx="20" ry="16" fill="#fff" stroke="#8f78e0" stroke-width="3"/><circle cx="17" cy="23" r="4" fill="#ff7b6b"/><circle cx="27" cy="19" r="4" fill="#ffd447"/><circle cx="36" cy="25" r="4" fill="#6ec3f4"/><circle cx="20" cy="34" r="4" fill="#8fd3c1"/><path d="M34 38l12-18" stroke="#3a3355" stroke-width="3" stroke-linecap="round"/></svg></div><h3>Kreativne radionice</h3><p>Crtanje, slikanje i pravljenje, jer mašta nema granice.</p></div>
+      <div class="prog p4 reveal"><div class="ic"><svg viewBox="0 0 52 52"><rect x="10" y="24" width="32" height="20" rx="4" fill="#ff9ec4"/><rect x="8" y="18" width="36" height="8" rx="3" fill="#ff7b6b"/><path d="M26 18v26" stroke="#ffd447" stroke-width="4"/><path d="M26 18c-6-10-14-4-8 0M26 18c6-10 14-4 8 0" stroke="#ffd447" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg></div><h3>Proslave i priredbe</h3><p>Rođendani, recitacije i praznične priredbe za lepe uspomene.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="dan">
+  <div class="wrap">
+    <div class="head reveal"><span class="tag">Jedan dan kod nas</span><h2>Kako izgleda naš dan?</h2><p>Svaki dan je nova mala avantura.</p></div>
+    <div class="day">
+      <div class="step reveal"><div class="card"><b>Dobro jutro! 👋</b><span>Dolazak, osmesi i jutarnje druženje</span></div><div class="dot">🌅</div></div>
+      <div class="step reveal"><div class="card"><b>Doručak</b><span>Zajedno za stolom, uz lepe navike</span></div><div class="dot">🥣</div></div>
+      <div class="step reveal"><div class="card"><b>Edukativne aktivnosti</b><span>Slova, brojevi i boje, a sve kroz igru</span></div><div class="dot">📚</div></div>
+      <div class="step reveal"><div class="card"><b>Igra i pokret</b><span>Tapete, igračke i timske igre</span></div><div class="dot">🤸</div></div>
+      <div class="step reveal"><div class="card"><b>Ručak i odmor</b><span>Pauza za punjenje baterija</span></div><div class="dot">😴</div></div>
+      <div class="step reveal"><div class="card"><b>Kreativna radionica</b><span>Boje, makaze, lepak i mnogo mašte</span></div><div class="dot">🎨</div></div>
+      <div class="step reveal"><div class="card"><b>Vidimo se sutra!</b><span>Ponosno nosimo kući svoje radove</span></div><div class="dot">🏡</div></div>
+    </div>
+    <p class="note">* Primer dnevnog ritma. Tačan raspored dobijate pri upisu.</p>
+  </div>
+</section>
+
+<section id="zasto">
+  <div class="wrap why">
+    <div>
+      <div class="head reveal" style="text-align:left;margin-bottom:28px"><span class="tag">Zašto Kinder Day</span><h2>Mesto gde se deca raduju dolasku</h2></div>
+      <ul>
+        <li class="reveal"><span class="e">🧩</span><div><b>Program prilagođen uzrastu</b><span>Aktivnosti biramo prema uzrastu i mogućnostima svakog deteta.</span></div></li>
+        <li class="reveal"><span class="e">🌈</span><div><b>Kreativnost i mašta kroz igru</b><span>Deca uče najbolje kad se igraju, istražuju i stvaraju.</span></div></li>
+        <li class="reveal"><span class="e">🤝</span><div><b>Edukacija, druženje i odrastanje</b><span>Grade prijateljstva, samostalnost i samopouzdanje.</span></div></li>
+        <li class="reveal"><span class="e">📸</span><div><b>Roditelji su uvek u toku</b><span>Radionice i lepe trenutke delimo na našem Instagramu.</span></div></li>
+      </ul>
+    </div>
+    <div class="board reveal">
+      <svg viewBox="0 0 400 320">
+        <rect width="400" height="320" rx="20" fill="#fffdf6"/>
+        <g font-family="Baloo 2,sans-serif" font-weight="800">
+          <text x="200" y="58" text-anchor="middle" font-size="34" fill="#3a3355">A B C</text>
+          <text x="200" y="104" text-anchor="middle" font-size="34" fill="#ff7b6b">1 2 3</text>
+        </g>
+        <!-- crayons -->
+        <g transform="translate(40 140)">
+          <g transform="rotate(-10)"><rect x="0" y="0" width="120" height="22" rx="4" fill="#ff7b6b"/><path d="M120 0 l24 11 l-24 11z" fill="#f2c9a0"/><path d="M136 7 l8 4 l-8 4z" fill="#ff7b6b"/><rect x="16" y="0" width="10" height="22" fill="#fff" opacity=".5"/></g>
+          <g transform="translate(10 40) rotate(-4)"><rect x="0" y="0" width="120" height="22" rx="4" fill="#6ec3f4"/><path d="M120 0 l24 11 l-24 11z" fill="#f2c9a0"/><path d="M136 7 l8 4 l-8 4z" fill="#6ec3f4"/><rect x="16" y="0" width="10" height="22" fill="#fff" opacity=".5"/></g>
+          <g transform="translate(4 80) rotate(3)"><rect x="0" y="0" width="120" height="22" rx="4" fill="#8fd3c1"/><path d="M120 0 l24 11 l-24 11z" fill="#f2c9a0"/><path d="M136 7 l8 4 l-8 4z" fill="#8fd3c1"/><rect x="16" y="0" width="10" height="22" fill="#fff" opacity=".5"/></g>
+        </g>
+        <!-- painted hand -->
+        <g transform="translate(250 150)">
+          <path d="M40 120 c-30 0 -40 -30 -36 -55 l-4 -30 c-2 -10 12 -12 14 -2 l4 22 l-6 -50 c-2 -10 12 -12 14 -2 l6 44 l0 -56 c0 -10 14 -10 14 0 l0 56 l6 -48 c2 -10 16 -8 14 2 l-6 50 l12 -30 c4 -9 17 -4 13 6 l-18 50 c-6 25 -20 43 -40 43z" fill="#b9a7f0"/>
+          <circle cx="30" cy="70" r="6" fill="#fff" opacity=".4"/>
+        </g>
+        <!-- stars -->
+        <g fill="#ffd447"><path d="M70 270 l6 12 l13 2 l-10 9 l3 13 l-12 -7 l-12 7 l3 -13 l-10 -9 l13 -2z"/><path d="M350 40 l4 8 l9 1 l-7 6 l2 9 l-8 -5 l-8 5 l2 -9 l-7 -6 l9 -1z"/></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="radionice">
+  <div class="wrap">
+    <div class="head reveal"><span class="tag">Radionice</span><h2>Šta sve radimo?</h2><p>Svake nedelje nove teme, novi materijali i mnogo smeha.</p></div>
+    <div class="ws">
+      <div class="w w1 reveal"><span class="em">🎨</span>Slikanje<small>prstima i četkicom</small></div>
+      <div class="w w2 reveal"><span class="em">✂️</span>Pravljenje<small>papir, lepak, makaze</small></div>
+      <div class="w w3 reveal"><span class="em">🎤</span>Recitacije<small>i male priredbe</small></div>
+      <div class="w w4 reveal"><span class="em">🎂</span>Rođendani<small>slavimo zajedno</small></div>
+      <div class="w w5 reveal"><span class="em">🔤</span>Slova i brojevi<small>učimo kroz igru</small></div>
+      <div class="w w6 reveal"><span class="em">🎄</span>Praznične<small>novogodišnje radionice</small></div>
+      <div class="w w7 reveal"><span class="em">🌱</span>Priroda<small>istražujemo svet oko nas</small></div>
+      <div class="w w8 reveal"><span class="em">🧸</span>Igra<small>druženje i timski rad</small></div>
+    </div>
+    <div class="igcta reveal"><a class="btn lav" href="https://instagram.com/studiokinderday" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>Pogledaj naše radionice na Instagramu</a></div>
+  </div>
+</section>
+
+<section id="igra">
+  <div class="wrap">
+    <div class="head reveal"><span class="tag">Kutak za igru</span><h2>Nađi parove! 🐻</h2><p>Mala igra memorije za naše mališane. Okreni dve kartice i pronađi iste životinjice!</p></div>
+    <div class="game reveal">
+      <div class="bar"><span class="pill">🔄 Poteza: <span id="moves">0</span></span><span class="pill">⭐ Parova: <span id="pairs">0</span>/6</span><button class="btn mint" style="font-size:16px;padding:8px 20px" onclick="newGame()">Nova igra</button></div>
+      <div class="grid" id="grid"></div>
+      <div class="win" id="win"><h3>Bravo! 🎉</h3><p>Našao/la si sve parove za <b id="wm">0</b> poteza! Ti si pravi mali šampion! 🏆</p><button class="btn" style="margin-top:14px" onclick="newGame()">Igraj ponovo</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="upis">
+  <div class="wrap">
+    <div class="head reveal"><span class="tag">Upis je u toku</span><h2>Prijavi svoje dete 🐝</h2><p>Popuni kratku prijavu i javićemo ti se sa svim informacijama.</p></div>
+    <div class="upis">
+      <div class="info reveal">
+        <h3>Informacije o upisu</h3>
+        <p>Za sva pitanja o programima, uzrastu i slobodnim mestima slobodno nas pozovi ili nam piši.</p>
+        <a class="row" href="tel:+381638911255"><svg><use href="#i-phone"/></svg><div><small>Telefon</small><b>063 891 1255</b></div></a>
+        <a class="row" href="https://maps.google.com/?q=Ru%C5%BEina+13a+Pan%C4%8Devo" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg><div><small>Adresa</small><b>Ružina 13a, Pančevo</b></div></a>
+        <a class="row" href="https://ig.me/m/studiokinderday" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg><div><small>Instagram</small><b>@studiokinderday</b></div></a>
+        <svg class="deco"><use href="#logo"/></svg>
+      </div>
+
+      <form class="reveal" onsubmit="return false">
+        <h3>Prijava 📝</h3>
+        <div><label>Ime roditelja</label><input id="rod" placeholder="Tvoje ime"></div>
+        <div><label>Telefon</label><input id="tel" placeholder="06x xxx xxxx" inputmode="tel"></div>
+        <div><label>Ime deteta</label><input id="dete" placeholder="Ime deteta"></div>
+        <div><label>Uzrast deteta</label><select id="uzr"><option value="">Izaberi</option><option>2 godine</option><option>3 godine</option><option>4 godine</option><option>5 godina</option><option>6 godina</option><option>7+ godina</option></select></div>
+        <div class="full"><label>Zanima me</label>
+          <div class="chips">
+            <input type="checkbox" id="c1" value="Celodnevni boravak"><label for="c1">☀️ Celodnevni</label>
+            <input type="checkbox" id="c2" value="Poludnevni boravak"><label for="c2">🌤️ Poludnevni</label>
+            <input type="checkbox" id="c3" value="Kreativne radionice"><label for="c3">🎨 Radionice</label>
+            <input type="checkbox" id="c4" value="Proslava rođendana"><label for="c4">🎂 Rođendan</label>
+          </div></div>
+        <div class="full"><label>Poruka (opciono)</label><textarea id="msg" placeholder="Pitanje, željeni datum početka…"></textarea></div>
+        <div class="full send">
+          <button type="button" class="btn wa" onclick="send('wa')"><svg><use href="#i-chat"/></svg>WhatsApp</button>
+          <button type="button" class="btn vb" onclick="send('vb')"><svg><use href="#i-chat"/></svg>Viber</button>
+          <button type="button" class="btn" onclick="send('sms')"><svg><use href="#i-chat"/></svg>SMS</button>
+        </div>
+        <p class="full hint" id="hint">Poruka se sama popuni, samo pritisneš „pošalji“. 💜</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt">
+  <div class="wrap">
+    <div class="head reveal"><span class="tag">Kontakt</span><h2>Dođi da se upoznamo!</h2></div>
+    <div class="mapfaq">
+      <div class="map reveal"><iframe src="https://www.google.com/maps?q=Ru%C5%BEina+13a,+Pan%C4%8Devo&output=embed" loading="lazy" title="Mapa – Ružina 13a, Pančevo"></iframe></div>
+      <div class="reveal">
+        <details open><summary>Za koji uzrast je Kinder Day?</summary><p>Program prilagođavamo uzrastu deteta. Pozovi nas i reći ćemo ti koja grupa odgovara tvom detetu.</p></details>
+        <details><summary>Koja je razlika između celodnevnog i poludnevnog boravka?</summary><p>Celodnevni boravak traje ceo radni dan, a poludnevni je kraći i odličan za mlađu decu ili postepeno privikavanje.</p></details>
+        <details><summary>Da li mogu da dođem da pogledam prostor?</summary><p>Naravno! Javi se telefonom ili porukom i dogovorićemo termin da upoznaš nas i naš prostor.</p></details>
+        <details><summary>Kako da pratim šta dete radi?</summary><p>Radionice i lepe trenutke redovno delimo na Instagramu @studiokinderday.</p></details>
+        <details><summary>Kako se prijavljujem?</summary><p>Popuni prijavu iznad ili pozovi 063 891 1255. Upis je u toku!</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo"><svg><use href="#logo"/></svg><span>Kinder Day</span></div>
+  <p>Edukativni studio za decu · Ružina 13a, Pančevo · 063 891 1255</p>
+  <small>© <span id="y"></span> Kinder Day Pančevo · Izrada: WebGlow Studio</small>
+</footer>
+
+<div class="fabs">
+  <a href="https://ig.me/m/studiokinderday" target="_blank" rel="noopener" class="fab ig" aria-label="Instagram DM"><svg><use href="#i-ig"/></svg></a>
+  <a href="tel:+381638911255" class="fab" aria-label="Pozovi"><svg><use href="#i-phone"/></svg></a>
+</div>
+
+<script>
+const PHONE='381638911255';
+const $=id=>document.getElementById(id);
+
+/* balloons */
+const COLORS=['#ff7b6b','#ffd447','#8fd3c1','#b9a7f0','#6ec3f4','#ff9ec4','#ffb347'];
+const box=$('balloons');
+function spawn(){
+  if(document.hidden)return;
+  const b=document.createElement('div');b.className='balloon';
+  const c=COLORS[Math.random()*COLORS.length|0];
+  b.style.left=(5+Math.random()*88)+'%';b.style.color=c;
+  const s=44+Math.random()*26;b.style.width=s+'px';
+  b.style.animationDuration=(9+Math.random()*7)+'s';
+  b.innerHTML='<svg viewBox="0 0 60 110"><use href="#balloon"/></svg>';
+  b.onclick=e=>{pop(e,c);b.remove();};
+  b.addEventListener('animationend',()=>b.remove());
+  box.appendChild(b);
+}
+function pop(e,c){
+  const r=box.getBoundingClientRect();
+  for(let i=0;i<16;i++){
+    const p=document.createElement('div');p.className='confetti';
+    p.style.left=(e.clientX-r.left)+'px';p.style.top=(e.clientY-r.top)+'px';
+    p.style.background=i%2?c:COLORS[Math.random()*COLORS.length|0];
+    const a=Math.random()*Math.PI*2,d=40+Math.random()*60;
+    p.style.setProperty('--x',Math.cos(a)*d+'px');p.style.setProperty('--y',Math.sin(a)*d+'px');
+    box.appendChild(p);setTimeout(()=>p.remove(),900);
+  }
+}
+for(let i=0;i<3;i++)setTimeout(spawn,i*900);
+setInterval(spawn,2600);
+
+/* form */
+function send(how){
+  if(!$('rod').value.trim()&&!$('dete').value.trim()){$('hint').textContent='Upiši bar svoje ime ili ime deteta 🙂';$('rod').focus();return;}
+  const prog=[...document.querySelectorAll('.chips input:checked')].map(x=>x.value);
+  let t='Zdravo! Zanima me upis u Kinder Day.';
+  if($('dete').value.trim())t+=`\nDete: ${$('dete').value.trim()}`;
+  if($('uzr').value)t+=`, ${$('uzr').value}`;
+  if(prog.length)t+=`\nZanima me: ${prog.join(', ')}`;
+  if($('msg').value.trim())t+=`\n${$('msg').value.trim()}`;
+  t+=`\n${$('rod').value.trim()}${$('tel').value.trim()?' – '+$('tel').value.trim():''}`;
+  const enc=encodeURIComponent(t);
+  if(how==='wa')location.href=`https://wa.me/${PHONE}?text=${enc}`;
+  else if(how==='sms')location.href=`sms:+${PHONE}?body=${enc}`;
+  else{try{navigator.clipboard.writeText(t)}catch(e){}$('hint').textContent='Poruka je kopirana. Nalepi je u Viber chat 💜';location.href=`viber://chat?number=%2B${PHONE}`;}
+}
+
+/* memory game */
+const ANIMALS=['🐶','🐱','🐰','🐻','🐸','🦁','🐷','🐵','🐥','🦊','🐼','🐮'];
+let first=null,lock=false,moves=0,pairs=0;
+function newGame(){
+  const pick=[...ANIMALS].sort(()=>Math.random()-.5).slice(0,6);
+  const deck=[...pick,...pick].sort(()=>Math.random()-.5);
+  first=null;lock=false;moves=0;pairs=0;$('moves').textContent=0;$('pairs').textContent=0;$('win').classList.remove('show');
+  $('grid').innerHTML=deck.map(a=>`<button class="mc" data-a="${a}" aria-label="kartica"><div class="in"><div class="f"><svg><use href="#logo"/></svg></div><div class="b">${a}</div></div></button>`).join('');
+  $('grid').querySelectorAll('.mc').forEach(c=>c.onclick=()=>flip(c));
+}
+function flip(c){
+  if(lock||c.classList.contains('open')||c.classList.contains('done'))return;
+  c.classList.add('open');
+  if(!first){first=c;return;}
+  moves++;$('moves').textContent=moves;
+  if(first.dataset.a===c.dataset.a){
+    [first,c].forEach(x=>{x.classList.remove('open');x.classList.add('done')});
+    first=null;pairs++;$('pairs').textContent=pairs;
+    if(pairs===6)setTimeout(winGame,500);
+  }else{
+    lock=true;const a=first;first=null;
+    setTimeout(()=>{a.classList.remove('open');c.classList.remove('open');lock=false},850);
+  }
+}
+function winGame(){
+  $('wm').textContent=moves;$('win').classList.add('show');
+  for(let i=0;i<70;i++){
+    const p=document.createElement('div');p.className='fly';
+    p.style.left=Math.random()*100+'vw';p.style.top='-20px';
+    p.style.background=COLORS[Math.random()*COLORS.length|0];
+    p.style.setProperty('--x',(Math.random()*200-100)+'px');
+    p.style.animationDelay=Math.random()*.6+'s';
+    document.body.appendChild(p);setTimeout(()=>p.remove(),3000);
+  }
+}
+newGame();
+$('y').textContent=new Date().getFullYear();
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
